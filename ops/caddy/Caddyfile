@@ -1,5 +1,15 @@
 # Reverse proxy and automatic TLS (DEC-012). SITE_ADDRESS is a domain name in production,
 # "localhost" locally (certificate from Caddy's internal authority).
+# CADDY_GLOBAL_OPTION is empty by default. On a host without a usable domain name (the school VPS,
+# addressed by IP) set it to "local_certs": every certificate then comes from Caddy's own authority,
+# with no request to a public one.
+{
+	# Clients connecting by IP send no server name: serve the site certificate anyway (behind Docker's
+	# port mapping, Caddy cannot guess it from the destination address).
+	default_sni {$SITE_ADDRESS}
+	{$CADDY_GLOBAL_OPTION:}
+}
+
 {$SITE_ADDRESS} {
 	encode zstd gzip
 
