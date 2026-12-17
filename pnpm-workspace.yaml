@@ -8,6 +8,11 @@ allowBuilds:
   esbuild: true
   prisma: true
 
+overrides:
+  # Patched transitive versions of the Prisma CLI toolchain (advisories GHSA-7589-6fvf-x4pw, GHSA-ghv9-86vm-4v8m)
+  effect: "^3.22.1"
+  cross-spawn: "^7.1.1"
+
 catalog:
   "@axe-core/playwright": 4.14.0
   "@eslint/js": 9.39.5
