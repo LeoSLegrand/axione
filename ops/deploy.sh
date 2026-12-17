@@ -3,6 +3,8 @@
 # Usage: deploy.sh <environment> <image-tag>
 # Expects /opt/axione/<environment>/<environment>.env (see ops/env.example), which defines
 # POSTGRES_PASSWORD, SITE_ADDRESS and IMAGE_REPOSITORY (for example ghcr.io/owner).
+# Optional: HTTPS_PORT (published port, default 443) and HEALTH_CURL_OPTS (for example --insecure
+# when the certificate comes from Caddy's own authority).
 set -euo pipefail
 
 environment="${1:?environment required}"
@@ -25,7 +27,9 @@ release() {
   compose pull web migrate
   # migrate runs first (depends_on), then web must become healthy behind Caddy.
   compose up -d --wait --wait-timeout 180
-  curl --fail --silent --show-error --max-time 10 "https://${SITE_ADDRESS}/api/health" > /dev/null
+  # shellcheck disable=SC2086 # HEALTH_CURL_OPTS is a list of options on purpose
+  curl --fail --silent --show-error --max-time 10 ${HEALTH_CURL_OPTS:-} \
+    "https://${SITE_ADDRESS}:${HTTPS_PORT:-443}/api/health" > /dev/null
 }
 
 previous="$(cat current_tag 2>/dev/null || true)"

@@ -19,8 +19,10 @@ Statut au 2026-11-11 : mode de déploiement, environnements et hébergeur cible 
 | Local | Développement | Poste du développeur : `compose.dev.yaml` (PostgreSQL), `pnpm dev` | Manuel |
 | CI | Lint, types, tests unitaires et d'intégration sur base jetable | Runner GitHub Actions | Chaque pull request et chaque push sur main |
 | Staging éphémère | Pile complète construite à partir des images publiées : e2e, axe, Lighthouse | Runner GitHub Actions, détruite à la fin du job | Chaque fusion dans main |
-| Staging réel | Recette sur un vrai serveur, démonstration | VPS, à partir de février | Workflow Deploy manuel |
+| Staging réel | Recette sur un vrai serveur, démonstration | VPS. Premier essai réalisé le 2026-12-17 sur le serveur mis à disposition par l'école (voir ci-dessous) | Workflow Deploy manuel |
 | Production | Version présentée comme "en ligne" | Même VPS que le staging réel, à partir de février | Workflow Deploy manuel, avec approbation (environnement GitHub protégé) |
+
+Essai sur le serveur de l'école (2026-12-17). Ce serveur Debian (2 vCPU, 4 Go de mémoire, 40 Go de disque) héberge déjà un autre projet dont le Caddy occupe les ports 80 et 443. La pile d'Axione cohabite sans toucher à ce projet : son propre Caddy publie le port 8081 (le filtre en amont de l'hébergeur bloque la plupart des ports, 8081 est le seul des sept testés qui passe), avec un certificat de sa propre autorité interne puisque le serveur n'a pas de nom de domaine propre. La redirection HTTP reste sur l'interface locale. Un compte `deploy` à clé dédiée, créé par `ops/prepare-host.sh` (qui ne modifie ni SSH ni le pare-feu existants), reçoit le déploiement du workflow Deploy. La pile occupe environ 250 Mo de mémoire. Les e2e et l'audit axe passent contre ce serveur (`E2E_BASE_URL` avec `E2E_IGNORE_HTTPS_ERRORS=true`).
 
 Staging et production sur le même serveur : deux piles Compose isolées (nom de projet, réseaux, volumes et bases distincts). Point à régler en février : un seul Caddy partagé devra router les deux noms d'hôte, car deux piles ne peuvent pas publier toutes deux les ports 80 et 443.
 
@@ -128,7 +130,7 @@ Cela est possible parce que l'application est sans état (NF-05) et que les méd
 
 | Date | Hébergeur | Étapes | Durée | Remarques |
 |---|---|---|---|---|
-| (premier essai en fin de phase 0) | | | | |
+| 2026-12-17 | Serveur de l'école (Debian 12) | Serveur déjà fourni avec Docker, préparation de l'hôte (`ops/prepare-host.sh`), workflow Deploy (copie, téléchargement des images, migrations, démarrage, contrôle de santé) | Environ 2 min 30 s pour le workflow Deploy, la préparation de l'hôte prenant moins d'une minute | Hors temps de création du serveur, fourni par l'école. Le provisionnement complet d'un serveur vierge (`ops/provision.sh`) reste non mesuré |
 
 ## 10. À vérifier avant la soutenance
 
