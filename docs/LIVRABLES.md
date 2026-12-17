@@ -27,7 +27,7 @@ Rendu : lundi 1er mars 2027, dossier et accès au code source. Dépôt GitHub pr
 
 | Attendu | Preuve dans le dépôt | Statut |
 |---|---|---|
-| Environnement de déploiement pour les tests et le CI/CD | docs/DEPLOIEMENT.md, .github/workflows, Dockerfile, compose.prod.yaml, ops/ (provisionnement, déploiement, Caddy) | [ ] essai sur VPS réel à faire |
+| Environnement de déploiement pour les tests et le CI/CD | docs/DEPLOIEMENT.md, .github/workflows, Dockerfile, compose.prod.yaml, ops/ (préparation de l'hôte, provisionnement, déploiement, Caddy) | [x] déploiement réel réussi le 2026-12-17 (serveur de l'école), e2e et axe passés |
 | Document décrivant la mise en application du RGPD | docs/RGPD.md (registre, droits, sous-traitants, durées, consentement) | [ ] |
 | Lien vers l'intégralité du code source | Dépôt GitHub public à partir du gel du code | [ ] |
 | Implémentation de l'accessibilité | docs/ACCESSIBILITE.md (mesures prises, résultats axe et Lighthouse, limites connues) | [ ] |
