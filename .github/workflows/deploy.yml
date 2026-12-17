@@ -44,6 +44,16 @@ jobs:
           printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
           printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # One connection for the whole job: servers often rate-limit new SSH connections
+          # (ufw limit: 6 per 30 seconds per address), and this job would open six.
+          cat > ~/.ssh/config << 'CONFIG'
+          Host *
+            ControlMaster auto
+            ControlPath ~/.ssh/control-%C
+            ControlPersist 120
+            ConnectTimeout 15
+            ServerAliveInterval 15
+          CONFIG
 
       - name: Copy deployment files
         env:
